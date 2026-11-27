@@ -1,7 +1,7 @@
 import { useFiles } from "./hooks/useFiles";
 import { useDragDrop } from "./hooks/useDragDrop";
 import { useFileContent, type FileContent } from "./hooks/useFileContent";
-import { EventLogViewer } from "./components/viewers/EventLogViewer";
+import { EventLogPanel } from "./components/viewers/EventLogPanel";
 import { PetriNetViewer } from "./components/viewers/processModels/PetriNetViewer.tsx";
 import { ZipViewer } from "./components/viewers/ZipViewer";
 import { FileBar } from "./components/core/FileBar";
@@ -19,7 +19,7 @@ function ContentView({ content, selectedFile }: { content: FileContent; selected
     case "readError":
       return <p className="parse-error">Couldn't read this file: {content.message}</p>;
     case "eventLog":
-      return <EventLogViewer variants={content.variants} />;
+      return selectedFile ? <EventLogPanel key={selectedFile} path={selectedFile} variants={content.variants} /> : null;
     case "petriNet":
       return <PetriNetViewer annotatedNet={content.net} />;
     case "archive":

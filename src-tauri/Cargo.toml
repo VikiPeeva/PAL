@@ -24,4 +24,10 @@ tauri-plugin-dialog = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 zip = "2"
+# Pattern discovery. Cargo.lock pins ebi (a dependency of prom-lpm-rs, which
+# lpmkit uses) to the versions lpmkit locks; see lpmkit's Cargo.toml.
+#
+# To build against a local lpmkit checkout instead, see "Developing against
+# a local lpmkit" in README.md.
+lpmkit = { git = "ssh://git@github.com/VikiPeeva/lpmkit.git", branch = "main" }
 

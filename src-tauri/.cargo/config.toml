@@ -1,0 +1,5 @@
+# Fetch git dependencies with the git command line, so the SSH key git uses
+# works for cargo too (prom-lpm-rs is a private repository, and cargo's
+# built-in git cannot use a key without a running ssh-agent).
+[net]
+git-fetch-with-cli = true

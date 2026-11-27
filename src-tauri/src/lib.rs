@@ -1,3 +1,6 @@
+use lpmkit::core::io::lpm_to_pnml;
+use lpmkit::discover::{discover, Algorithm};
+use lpmkit::process_mining::{EventLog, Importable};
 use std::fs;
 use std::io::Read;
 use std::path::Path;
@@ -63,6 +66,33 @@ fn read_zip_pnmls(path: String) -> Result<Vec<PnmlFileEntry>, String> {
     Ok(entries)
 }
 
+/// Discover patterns in the event log at `path` with the algorithm of this
+/// short name (`lpmd`, `bpm`, `lpmdbcp` or `lsw`), best first, each as a PNML
+/// document named after its LPM, `<name>.pnml`, like the entries of `read_zip_pnmls`.
+///
+/// Discovery can take long, so it runs on a blocking thread, not the one
+/// serving commands.
+#[tauri::command]
+async fn discover_patterns(path: String, algorithm: String) -> Result<Vec<PnmlFileEntry>, String> {
+    let algorithm = Algorithm::from_short_name(&algorithm)
+        .ok_or_else(|| format!("unknown discovery algorithm `{algorithm}`"))?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let log = EventLog::import_from_path(&path).map_err(|e| e.to_string())?;
+        discover(&log, algorithm)
+            .map_err(|e| e.to_string())?
+            .iter()
+            .map(|lpm| {
+                Ok(PnmlFileEntry {
+                    name: format!("{}.pnml", lpm.name),
+                    content: lpm_to_pnml(lpm).map_err(|e| e.to_string())?,
+                })
+            })
+            .collect()
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -71,8 +101,62 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             pick_files,
             read_file,
-            read_zip_pnmls
+            read_zip_pnmls,
+            discover_patterns
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A tiny XES log, one trace per word, one event per letter.
+    fn write_log(words: &[&str]) -> std::path::PathBuf {
+        let traces: String = words
+            .iter()
+            .map(|w| {
+                let events: String = w
+                    .chars()
+                    .map(|c| format!(r#"<event><string key="concept:name" value="{c}"/></event>"#))
+                    .collect();
+                format!("<trace>{events}</trace>")
+            })
+            .collect();
+        let path = std::env::temp_dir().join(format!("pal-discover-{}.xes", std::process::id()));
+        fs::write(
+            &path,
+            format!(r#"<?xml version="1.0" encoding="UTF-8"?><log>{traces}</log>"#),
+        )
+        .unwrap();
+        path
+    }
+
+    #[test]
+    fn discovers_patterns_as_named_pnml_documents() {
+        let path = write_log(&["abcd", "acbd", "abce", "acbe", "xabcy", "xacby"]);
+        let entries = tauri::async_runtime::block_on(discover_patterns(
+            path.to_string_lossy().into_owned(),
+            "bpm".to_owned(),
+        ))
+        .unwrap();
+        fs::remove_file(&path).unwrap();
+
+        assert!(!entries.is_empty());
+        assert_eq!(entries[0].name, "LPMs-net_0.pnml");
+        assert!(entries.iter().all(|e| e.content.starts_with("<pnml>")));
+    }
+
+    #[test]
+    fn rejects_an_unknown_algorithm() {
+        let result = tauri::async_runtime::block_on(discover_patterns(
+            "unused.xes".to_owned(),
+            "nope".to_owned(),
+        ));
+        assert_eq!(
+            result.err().as_deref(),
+            Some("unknown discovery algorithm `nope`")
+        );
+    }
 }
