@@ -90,3 +90,16 @@ button:active {
   background-color: var(--border-strong);
   border-radius: 2px;
 }
+
+/* Read by screen readers, not shown: status a visual marker already conveys. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

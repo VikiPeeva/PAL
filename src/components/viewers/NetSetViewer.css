@@ -1,6 +1,6 @@
-/* ── Zip Viewer (split panel) ────────────────────────────── */
+/* ── Net set viewer (split panel) ────────────────────────── */
 
-.zip-viewer {
+.net-set-viewer {
   display: flex;
   flex-direction: row;
   width: 100%;
@@ -9,9 +9,9 @@
   gap: 0;
 }
 
-/* ── File list (left panel) ──────────────────────────────── */
+/* ── Net list (left panel) ───────────────────────────────── */
 
-.zip-file-list {
+.net-set-list {
   width: 220px;
   flex-shrink: 0;
   overflow-y: auto;
@@ -24,7 +24,7 @@
 
 /* A real <button> so it is reachable by keyboard; the global button chrome
    from base.css is stripped back to a plain list row. */
-.zip-file-item {
+.net-set-item {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -42,16 +42,16 @@
   user-select: none;
 }
 
-.zip-file-item:hover {
+.net-set-item:hover {
   background-color: var(--bg-hover);
 }
 
-.zip-file-item.selected {
+.net-set-item.selected {
   background-color: var(--accent-bg);
   color: var(--accent);
 }
 
-.zip-file-item-name {
+.net-set-item-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -59,14 +59,14 @@
 
 /* ── Viewer panel (right panel) ──────────────────────────── */
 
-.zip-viewer-panel {
+.net-set-viewer-panel {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-.zip-viewer-panel .petri-net-wrapper {
+.net-set-viewer-panel .petri-net-wrapper {
   flex: 1;
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
 }

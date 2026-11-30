@@ -1,0 +1,103 @@
+/* ── Panel tabs ───────────────────────────────────────────── */
+
+.panel-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px 12px 0;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-panel);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+/* Positioning context for the close control, like the object chips. */
+.panel-tab {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.panel-tab-select {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 24px 5px 10px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 0.8em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.panel-tab-select:hover {
+  color: var(--text);
+}
+
+.panel-tab.active .panel-tab-select {
+  border-color: var(--border);
+  background-color: var(--bg-app);
+  color: var(--text);
+  /* Sit on the bar's bottom border, so the active tab joins its panel. */
+  margin-bottom: -1px;
+  padding-bottom: 6px;
+}
+
+.panel-tab-type {
+  font-weight: 600;
+}
+
+.panel-tab-object {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.panel-tab-close {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: 0.8em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.panel-tab-close:hover {
+  background-color: var(--danger);
+  color: var(--text-on-accent);
+}
+
+.panel-add {
+  align-self: center;
+  margin-left: 4px;
+  padding: 3px 6px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8em;
+  cursor: pointer;
+}
+
+.panel-add:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+

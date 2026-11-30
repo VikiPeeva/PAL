@@ -1,6 +1,6 @@
-/* ── File Bar ─────────────────────────────────────────────── */
+/* ── Object Bar ─────────────────────────────────────────────── */
 
-.file-bar {
+.object-bar {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -12,13 +12,13 @@
 }
 
 /* Positioning context for the absolutely placed remove control. */
-.file-chip-wrap {
+.object-chip-wrap {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
 }
 
-.file-chip {
+.object-chip {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -35,16 +35,16 @@
   flex-shrink: 0;
 }
 
-.file-chip:hover {
+.object-chip:hover {
   border-color: var(--accent);
 }
 
-.file-chip.selected {
+.object-chip.selected {
   border-color: var(--accent);
   background-color: var(--accent-bg);
 }
 
-.file-chip-remove {
+.object-chip-remove {
   position: absolute;
   top: 1px;
   right: 3px;
@@ -64,19 +64,19 @@
   cursor: pointer;
 }
 
-.file-chip-remove:hover {
+.object-chip-remove:hover {
   background-color: var(--danger);
   color: var(--text-on-accent);
   border-color: transparent;
 }
 
-.file-chip-name {
+.object-chip-name {
   max-width: 140px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.file-bar-add {
+.object-bar-add {
   flex-shrink: 0;
   padding: 4px 10px;
   font-size: 0.8em;
@@ -89,7 +89,34 @@
   transition: border-color 0.15s, color 0.15s;
 }
 
-.file-bar-add:hover {
+.object-bar-add:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* ── Status of a discovered object ────────────────────────── */
+
+.object-chip.failed {
+  border-color: var(--danger);
+}
+
+.object-chip-spinner {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: loading-spin 0.8s linear infinite;  /* keyframes: shared/LoadingState.css */
+  flex-shrink: 0;
+}
+
+.object-chip-failed {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .object-chip-spinner {
+    animation-duration: 2.4s;
+  }
 }

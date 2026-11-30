@@ -1,0 +1,93 @@
+/* ── Panel ────────────────────────────────────────────────── */
+
+.panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* `display: flex` above would otherwise override the hidden attribute. */
+.panel[hidden] {
+  display: none;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.875em;
+}
+
+.panel-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--text-muted);
+}
+
+.panel-field select {
+  max-width: 320px;
+  padding: 0.35em 0.5em;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-raised);
+  color: var(--text);
+  font: inherit;
+}
+
+.panel-run {
+  padding: 0.4em 0.9em;
+  font-size: 1em;
+  background-color: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.panel-run:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* A panel's body, below its header. Each panel picks one of the two. */
+.panel-scroll,
+.panel-canvas {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* A page that scrolls: variants, raw text. */
+.panel-scroll {
+  overflow-y: auto;
+}
+
+/* A viewer that pans and zooms itself, so the body never scrolls: nets, net sets. */
+.panel-canvas {
+  overflow: hidden;
+}
+
+/* Full width including the border (and padding), or the body scrolls sideways by it. */
+.panel-scroll .variant-list,
+.panel-scroll .file-content {
+  max-height: none;
+  box-sizing: border-box;
+}
+
+.panel-hint,
+.panel-caption {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875em;
+}
+
+.panel-hint {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-subtle);
+}
